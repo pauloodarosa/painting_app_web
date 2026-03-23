@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColorFlow Paint Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>ColorFlow Paint Studio</h1>
+        <p>Create quick sketches, simple posters and colorful ideas in the browser.</p>
+      </div>
+      <div class="status-pill">Prototype · p5.js</div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel left-panel">
+        <section>
+          <h2>Tools</h2>
+          <div class="tool-grid">
+            <button class="tool-btn active" data-tool="brush">Brush</button>
+            <button class="tool-btn" data-tool="eraser">Eraser</button>
+            <button class="tool-btn" data-tool="line">Line</button>
+            <button class="tool-btn" data-tool="rect">Rectangle</button>
+            <button class="tool-btn" data-tool="circle">Circle</button>
+            <button class="tool-btn" data-tool="fill">Fill BG</button>
+          </div>
+        </section>
+
+        <section>
+          <div class="label-row">
+            <h2>Brush size</h2>
+            <span id="size-value">8 px</span>
+          </div>
+          <input type="range" id="brush-size" min="1" max="48" value="8" />
+        </section>
+
+        <section>
+          <h2>Canvas actions</h2>
+          <div class="action-grid">
+            <button id="undo-btn">Undo</button>
+            <button id="redo-btn">Redo</button>
+            <button id="clear-btn">Clear</button>
+            <button id="save-btn">Save PNG</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Tips</h2>
+          <ul class="tips-list">
+            <li>Brush and eraser draw while dragging.</li>
+            <li>Shape tools preview the shape until mouse release.</li>
+            <li>Fill BG changes the full canvas background color.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="canvas-panel">
+        <div class="canvas-header">
+          <div>
+            <h2>Canvas</h2>
+            <p>Use the toolbar or keyboard shortcuts to switch faster.</p>
+          </div>
+          <div class="shortcut-line">B Brush · E Eraser · L Line · R Rectangle · O Circle · F Fill · U Undo · Y Redo · P Save</div>
+        </div>
+        <div id="canvas-holder"></div>
+      </section>
+
+      <aside class="panel right-panel">
+        <section>
+          <h2>Palette</h2>
+          <div class="swatches" id="swatches">
+            <button class="swatch" data-color="#111827" style="background:#111827"></button>
+            <button class="swatch" data-color="#ef4444" style="background:#ef4444"></button>
+            <button class="swatch" data-color="#f59e0b" style="background:#f59e0b"></button>
+            <button class="swatch" data-color="#22c55e" style="background:#22c55e"></button>
+            <button class="swatch" data-color="#06b6d4" style="background:#06b6d4"></button>
+            <button class="swatch active" data-color="#2563eb" style="background:#2563eb"></button>
+            <button class="swatch" data-color="#7c3aed" style="background:#7c3aed"></button>
+            <button class="swatch" data-color="#ec4899" style="background:#ec4899"></button>
+          </div>
+        </section>
+
+        <section>
+          <div class="label-row">
+            <h2>Custom color</h2>
+            <span id="hex-value">#2563eb</span>
+          </div>
+          <input type="color" id="color-picker" value="#2563eb" />
+        </section>
+
+        <section>
+          <h2>Current selection</h2>
+          <div class="preview-box">
+            <div class="preview-swatch" id="current-color"></div>
+            <div>
+              <strong id="current-tool">Brush</strong>
+              <p id="helper-text">Ready to sketch on the canvas.</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
